@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <g stroke="#0F8B8D" stroke-opacity="0.14" stroke-width="1">
+    <polygon points="60,8 75,45 112,60 75,75 60,112 45,75 8,60 45,45"/>
+    <rect x="28" y="28" width="64" height="64" transform="rotate(45 60 60)"/>
+    <circle cx="60" cy="60" r="16"/>
+  </g>
+</svg>

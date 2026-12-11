@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود و ثبت‌نام | قلمدان</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="login" data-root="">
+  <header id="q-header"></header>
+
+  <main>
+    <section class="q-page-header">
+      <div class="container">
+        <h1>ورود و ثبت‌نام در سامانه قلمدان</h1>
+        <p>برای ارسال مقاله، انجام داوری یا مدیریت سامانه وارد حساب کاربری خود شوید یا حساب جدید بسازید</p>
+      </div>
+    </section>
+
+    <div class="container pb-5">
+      <div class="row g-4 justify-content-center">
+        <!-- Auth Card -->
+        <div class="col-lg-6">
+          <div class="q-card p-4">
+            <ul class="nav nav-pills nav-fill mb-4" id="authTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold" id="login-tab" data-bs-toggle="pill" data-bs-target="#login-pane" type="button" role="tab">
+                  ورود به حساب
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold" id="register-tab" data-bs-toggle="pill" data-bs-target="#register-pane" type="button" role="tab">
+                  ثبت‌نام کاربر جدید
+                </button>
+              </li>
+            </ul>
+
+            <div id="auth-alert" class="alert d-none" role="alert"></div>
+
+            <div class="tab-content">
+              <!-- Login Form -->
+              <div class="tab-pane fade show active" id="login-pane" role="tabpanel">
+                <form id="login-form" novalidate>
+                  <div class="mb-3">
+                    <label for="login-email" class="form-label">ایمیل کاربری</label>
+                    <input type="email" id="login-email" class="form-control ltr-text text-start" placeholder="example@qalamdan.ir" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="login-password" class="form-label">رمز عبور</label>
+                    <div class="input-group">
+                      <input type="password" id="login-password" class="form-control ltr-text text-start q-no-copy" placeholder="••••••••" required oncopy="return false;" oncut="return false;">
+                      <button type="button" class="btn btn-outline-secondary q-pwd-toggle" data-target="login-password" aria-label="نمایش یا مخفی کردن رمز عبور" title="نمایش / مخفی کردن رمز">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-q-primary btn-lg">ورود به سامانه</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Register Form -->
+              <div class="tab-pane fade" id="register-pane" role="tabpanel">
+                <form id="register-form" novalidate>
+                  <div class="mb-3">
+                    <label for="reg-name" class="form-label">نام و نام خانوادگی <span class="text-danger">*</span></label>
+                    <input type="text" id="reg-name" class="form-control" placeholder="مثال: دکتر سهراب سپهری" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="reg-email" class="form-label">ایمیل یکتا <span class="text-danger">*</span></label>
+                    <input type="email" id="reg-email" class="form-control ltr-text text-start" placeholder="name@university.ac.ir" required>
+                  </div>
+                  <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                      <label for="reg-expertise" class="form-label">حوزه تخصصی <span class="text-danger">*</span></label>
+                      <input type="text" id="reg-expertise" class="form-control" placeholder="مثال: یادگیری ماشین" required>
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="reg-affiliation" class="form-label">وابستگی سازمانی / دانشگاه</label>
+                      <input type="text" id="reg-affiliation" class="form-control" placeholder="مثال: دانشگاه تهران">
+                    </div>
+                  </div>
+                  <div class="mb-2">
+                    <label for="reg-password" class="form-label">رمز عبور (۸ تا ۲۰ کاراکتر) <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input type="password" id="reg-password" class="form-control ltr-text text-start q-no-copy" minlength="8" maxlength="20" placeholder="بین ۸ تا ۲۰ کاراکتر ترکیبی" required oncopy="return false;" oncut="return false;">
+                      <button type="button" class="btn btn-outline-secondary q-pwd-toggle" data-target="reg-password" aria-label="نمایش یا مخفی کردن رمز عبور" title="نمایش / مخفی کردن رمز">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <!-- Password Strength Meter -->
+                  <div class="mb-3 p-2 px-3 rounded border bg-light">
+                    <div class="d-flex justify-content-between align-items-center small mb-1">
+                      <span class="text-muted">سطح امنیت رمز عبور:</span>
+                      <strong id="pwd-strength-label" class="text-secondary">وارد نشده</strong>
+                    </div>
+                    <div class="q-pwd-meter-bar mb-2">
+                      <div class="q-pwd-meter-fill" id="pwd-strength-bar"></div>
+                    </div>
+                    <div class="q-pwd-rules d-flex flex-wrap gap-2">
+                      <span id="rule-len">• ۸ تا ۲۰ کاراکتر</span>
+                      <span id="rule-case">• حروف بزرگ و کوچک انگلیسی</span>
+                      <span id="rule-num">• عدد</span>
+                      <span id="rule-sym">• کاراکتر ویژه (@#$...)</span>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="reg-password-confirm" class="form-label">تأیید رمز عبور <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input type="password" id="reg-password-confirm" class="form-control ltr-text text-start q-no-copy" minlength="8" maxlength="20" placeholder="تکرار دقیق رمز عبور" required oncopy="return false;" oncut="return false;">
+                      <button type="button" class="btn btn-outline-secondary q-pwd-toggle" data-target="reg-password-confirm" aria-label="نمایش یا مخفی کردن تأیید رمز عبور" title="نمایش / مخفی کردن رمز">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                    <div class="form-text" id="pwd-match-hint"></div>
+                  </div>
+                  <div class="alert alert-light border small mb-3">
+                    حساب‌های جدید با نقش پیش‌فرض <strong>نویسنده</strong> ایجاد می‌شوند و تنها رمزهای <strong>۸ تا ۲۰ کاراکتری</strong> با سطح <strong>متوسط</strong> یا <strong>قوی</strong> پذیرفته می‌شوند.
+                  </div>
+                  <div class="d-grid">
+                    <button type="submit" class="btn btn-q-teal btn-lg">ایجاد حساب و ورود</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Accounts Card -->
+        <div class="col-lg-5">
+          <div class="q-card p-4 h-100">
+            <h2 class="h5 fw-bold mb-2" style="color: var(--q-navy);">حساب‌های آزمایشی سامانه (چهار نقش)</h2>
+            <p class="small text-muted mb-3">
+              برای آزمایش سریع هر یک از نقش‌های سامانه در فاز دوم، روی کارت مربوطه کلیک کنید تا اطلاعات ورود در فرم قرار بگیرد.
+            </p>
+            <div class="d-flex flex-column gap-2">
+              <div class="q-demo-card" data-fill-email="author@qalamdan.ir" data-fill-pass="Author@1234">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong>دکتر علی محمدی</strong>
+                  <span class="q-badge badge-role-AUTHOR">نویسنده (Author)</span>
+                </div>
+                <div class="small text-secondary ltr-text text-start">author@qalamdan.ir &nbsp;|&nbsp; Author@1234</div>
+              </div>
+
+              <div class="q-demo-card" data-fill-email="reviewer1@qalamdan.ir" data-fill-pass="Review@1234">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong>دکتر سارا کریمی</strong>
+                  <span class="q-badge badge-role-REVIEWER">داور (Reviewer)</span>
+                </div>
+                <div class="small text-secondary ltr-text text-start">reviewer1@qalamdan.ir &nbsp;|&nbsp; Review@1234</div>
+              </div>
+
+              <div class="q-demo-card" data-fill-email="admin@qalamdan.ir" data-fill-pass="Admin@1234">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong>دکتر مریم رضایی</strong>
+                  <span class="q-badge badge-role-ADMIN">مدیر سامانه (Admin)</span>
+                </div>
+                <div class="small text-secondary ltr-text text-start">admin@qalamdan.ir &nbsp;|&nbsp; Admin@1234</div>
+              </div>
+
+              <div class="p-3 rounded border bg-light">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong>کاربر مهمان (بدون ورود)</strong>
+                  <span class="q-badge badge-DRAFT">مهمان (Guest)</span>
+                </div>
+                <p class="small text-muted mb-2">مشاهده صفحه اصلی و آرشیو مقالات پذیرفته‌شده بدون نیاز به ورود.</p>
+                <a href="articles.html" class="btn btn-sm btn-q-outline">ادامه به‌عنوان مهمان</a>
+              </div>
+
+              <div class="p-2 px-3 rounded border border-danger-subtle bg-danger-subtle bg-opacity-25 small">
+                <strong>تست حساب غیرفعال:</strong>
+                <span class="ltr-text">inactive@qalamdan.ir / User@1234</span>
+              </div>
+            </div>
+            <p class="small text-muted mt-3 mb-0">
+              توجه: احراز هویت و کنترل دسترسی این فاز به‌صورت شبیه‌سازی در سمت کاربر (Frontend) پیاده‌سازی شده است و در فاز بعدی به SimpleJWT متصل خواهد شد.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="q-footer"></div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    QalamdanApp.bootPage(function () {
+      // Sync quick demo cards with live user records (reflects profile edits)
+      document.querySelectorAll(".q-demo-card[data-fill-email]").forEach((card) => {
+        const liveUser = QalamdanData.getUserByEmail(card.dataset.fillEmail);
+        if (!liveUser) return;
+        const nameEl = card.querySelector("strong");
+        if (nameEl) nameEl.textContent = liveUser.full_name;
+        const badgeEl = card.querySelector(".q-badge");
+        if (badgeEl) {
+          const roleEn = { AUTHOR: "Author", REVIEWER: "Reviewer", ADMIN: "Admin" }[liveUser.role] || liveUser.role;
+          badgeEl.className = `q-badge badge-role-${liveUser.role}`;
+          badgeEl.textContent = `${QalamdanAuth.getRoleLabel(liveUser.role)} (${roleEn})`;
+        }
+      });
+
+      const alertBox = document.getElementById("auth-alert");
+      const pwdInput = document.getElementById("reg-password");
+      const pwdConfirmInput = document.getElementById("reg-password-confirm");
+      const strengthLabel = document.getElementById("pwd-strength-label");
+      const strengthBar = document.getElementById("pwd-strength-bar");
+      const matchHint = document.getElementById("pwd-match-hint");
+
+      const EYE_OPEN_SVG = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+      const EYE_OFF_SVG = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+
+      // Show/hide password toggle
+      document.querySelectorAll(".q-pwd-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.dataset.target);
+          if (!input) return;
+          const isHidden = input.type === "password";
+          input.type = isHidden ? "text" : "password";
+          btn.innerHTML = isHidden ? EYE_OFF_SVG : EYE_OPEN_SVG;
+        });
+      });
+
+      // Prevent copying or cutting from password inputs
+      document.querySelectorAll(".q-no-copy").forEach((inp) => {
+        inp.addEventListener("copy", (e) => e.preventDefault());
+        inp.addEventListener("cut", (e) => e.preventDefault());
+      });
+
+      function showAlert(msg, type = "danger") {
+        alertBox.className = `alert alert-${type}`;
+        alertBox.textContent = msg;
+      }
+
+      function updatePasswordMeter() {
+        const res = QalamdanData.evaluatePasswordStrength(pwdInput.value);
+        const colorHex = {
+          secondary: "#cbd5e1",
+          danger: "#dc2626",
+          warning: "#d97706",
+          info: "#0f8b8d",
+          success: "#16a34a"
+        };
+        const widthPct = res.score * 25;
+        strengthBar.style.width = widthPct + "%";
+        strengthBar.style.backgroundColor = colorHex[res.color] || colorHex.secondary;
+        strengthLabel.textContent = res.label;
+        strengthLabel.className = `text-${res.color}`;
+
+        document.getElementById("rule-len").className = res.checks.length ? "rule-ok" : "";
+        document.getElementById("rule-case").className = res.checks.upper && res.checks.lower ? "rule-ok" : "";
+        document.getElementById("rule-num").className = res.checks.number ? "rule-ok" : "";
+        document.getElementById("rule-sym").className = res.checks.special ? "rule-ok" : "";
+
+        updateMatchHint();
+      }
+
+      function updateMatchHint() {
+        const p1 = pwdInput.value;
+        const p2 = pwdConfirmInput.value;
+        if (!p2) {
+          matchHint.textContent = "";
+          matchHint.className = "form-text";
+          return;
+        }
+        if (p1 === p2) {
+          matchHint.textContent = "رمز عبور و تکرار آن مطابقت دارند.";
+          matchHint.className = "form-text text-success fw-medium";
+        } else {
+          matchHint.textContent = "تکرار رمز عبور با رمز اصلی مطابقت ندارد.";
+          matchHint.className = "form-text text-danger fw-medium";
+        }
+      }
+
+      pwdInput.addEventListener("input", updatePasswordMeter);
+      pwdConfirmInput.addEventListener("input", updateMatchHint);
+
+      if (window.location.hash === "#register") {
+        const regTab = new bootstrap.Tab(document.getElementById("register-tab"));
+        regTab.show();
+      }
+
+      document.querySelectorAll(".q-demo-card[data-fill-email]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const loginTab = new bootstrap.Tab(document.getElementById("login-tab"));
+          loginTab.show();
+          document.getElementById("login-email").value = card.dataset.fillEmail;
+          document.getElementById("login-password").value = card.dataset.fillPass;
+          showAlert("اطلاعات حساب آزمایشی در فرم قرار گرفت. دکمه «ورود به سامانه» را بزنید.", "info");
+        });
+      });
+
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = QalamdanAuth.login(
+          document.getElementById("login-email").value,
+          document.getElementById("login-password").value
+        );
+        if (!res.ok) {
+          showAlert(res.message, "danger");
+          return;
+        }
+        showAlert(`خوش آمدید ${res.user.full_name}! در حال انتقال به پنل کاربری...`, "success");
+        setTimeout(() => {
+          window.location.href = QalamdanAuth.getHomeRouteForRole(res.user.role, "");
+        }, 550);
+      });
+
+      document.getElementById("register-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = QalamdanAuth.register({
+          full_name: document.getElementById("reg-name").value,
+          email: document.getElementById("reg-email").value,
+          expertise: document.getElementById("reg-expertise").value,
+          affiliation: document.getElementById("reg-affiliation").value,
+          password: pwdInput.value,
+          password_confirm: pwdConfirmInput.value
+        });
+        if (!res.ok) {
+          showAlert(res.message, "danger");
+          return;
+        }
+        showAlert("ثبت‌نام با موفقیت انجام شد! در حال هدایت به داشبورد نویسنده...", "success");
+        setTimeout(() => {
+          window.location.href = QalamdanAuth.getHomeRouteForRole(res.user.role, "");
+        }, 650);
+      });
+    });
+  </script>
+</body>
+</html>

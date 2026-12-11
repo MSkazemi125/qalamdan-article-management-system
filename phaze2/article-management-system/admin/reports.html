@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گزارش‌های مدیریتی | قلمدان</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-reports" data-root="../">
+  <header id="q-header"></header>
+
+  <main>
+    <section class="q-page-header">
+      <div class="container">
+        <h1>گزارش‌ها و آمارهای مدیریتی</h1>
+        <p>تحلیل تصویری و آماری وضعیت مقالات، عملکرد داوران و نرخ پذیرش در دسته‌بندی‌های علمی سامانه</p>
+      </div>
+    </section>
+
+    <div class="container pb-5">
+      <!-- KPI Summary Cards -->
+      <section class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="h5 fw-bold mb-0" style="color: var(--q-navy);">شاخص‌های کلیدی عملکرد داوری</h2>
+            <small class="text-muted">میانگین زمان داوری، میانگین کل امتیازات و تعداد تصمیم‌های نهایی</small>
+          </div>
+        </div>
+        <div class="row g-3" id="rpt04-cards"></div>
+      </section>
+
+      <!-- Article Status Distribution: Donut Chart + Breakdown Table -->
+      <section class="q-card p-3 p-md-4 mb-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 fw-bold mb-0" style="color: var(--q-navy);">توزیع مقالات به تفکیک وضعیت</h2>
+            <small class="text-muted">نمای کلی و سهم درصدی هر مرحله از چرخه حیات مقالات</small>
+          </div>
+          <span class="badge text-bg-secondary" id="rpt01-total-badge">کل مقالات: ۰</span>
+        </div>
+
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <div class="p-3 rounded border" style="background-color: var(--q-surface-alt);">
+              <div id="rpt-chart-status" class="q-chart-wrap"></div>
+              <div id="rpt-legend-status" class="q-chart-legend justify-content-center mt-2"></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="table-responsive">
+              <table class="table q-table align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>وضعیت مقاله</th>
+                    <th>تعداد</th>
+                    <th>سهم درصدی</th>
+                    <th style="width: 36%;">نمودار سهم</th>
+                  </tr>
+                </thead>
+                <tbody id="rpt01-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviewer Performance: Grouped Bar Chart + Table -->
+      <section class="q-card p-3 p-md-4 mb-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 fw-bold mb-0" style="color: var(--q-navy);">عملکرد و میانگین امتیاز داوران</h2>
+            <small class="text-muted">مقایسه تعداد مقالات تخصیص‌یافته، داوری‌های تکمیل‌شده و میانگین امتیاز هر داور</small>
+          </div>
+          <div id="rpt-legend-reviewers" class="q-chart-legend"></div>
+        </div>
+
+        <div class="p-3 rounded border mb-4" style="background-color: var(--q-surface-alt);">
+          <div id="rpt-chart-reviewers" class="q-chart-wrap"></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table q-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>نام داور</th>
+                <th>حوزه تخصصی</th>
+                <th>تخصیص‌ها</th>
+                <th>داوری تکمیل‌شده</th>
+                <th>میانگین امتیاز (از ۱۰)</th>
+              </tr>
+            </thead>
+            <tbody id="rpt02-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Category Distribution & Acceptance Rate: Grouped Bar Chart + Table -->
+      <section class="q-card p-3 p-md-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 fw-bold mb-0" style="color: var(--q-navy);">توزیع و نرخ پذیرش دسته‌بندی‌های علمی</h2>
+            <small class="text-muted">مقایسه کل مقالات، مقالات پذیرفته‌شده و ردشده در هر حوزه موضوعی</small>
+          </div>
+          <div id="rpt-legend-categories" class="q-chart-legend"></div>
+        </div>
+
+        <div class="p-3 rounded border mb-4" style="background-color: var(--q-surface-alt);">
+          <div id="rpt-chart-categories" class="q-chart-wrap"></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table q-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>دسته‌بندی علمی</th>
+                <th>کل مقالات</th>
+                <th>پذیرفته‌شده</th>
+                <th>ردشده</th>
+                <th>نرخ پذیرش</th>
+              </tr>
+            </thead>
+            <tbody id="rpt03-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="q-footer"></div>
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

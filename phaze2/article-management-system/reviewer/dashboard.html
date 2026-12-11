@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کارتابل داور | قلمدان</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="reviewer-dashboard" data-root="../">
+  <header id="q-header"></header>
+
+  <main>
+    <section class="q-page-header">
+      <div class="container">
+        <h1>کارتابل داوری</h1>
+        <p>مشاهده مقالات تخصیص‌یافته و ثبت یکباره امتیاز، نقاط قوت و ضعف و نظر داوری</p>
+      </div>
+    </section>
+
+    <div class="container pb-5">
+      <!-- KPI Row -->
+      <div class="row g-3 mb-4" id="reviewer-kpi-row"></div>
+
+      <!-- Privacy Notice -->
+      <div class="alert alert-light border d-flex align-items-center gap-2 small mb-4">
+        <span class="q-badge badge-role-REVIEWER">حفظ بی‌طرفی</span>
+        <span>در کارتابل و فرم داوری، اطلاعات هویتی نویسنده مخفی است و هر داور برای هر مقاله تنها یک بار می‌تواند فرم داوری را ثبت کند.</span>
+      </div>
+
+      <!-- Filter & Table -->
+      <div class="q-card p-3 p-md-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+          <h2 class="h5 fw-bold mb-0" style="color: var(--q-navy);">مقالات تخصیص‌یافته به من</h2>
+          <div class="btn-group btn-group-sm" role="group" id="reviewer-filter-group">
+            <button type="button" class="btn btn-q-primary active" data-filter="all">همه</button>
+            <button type="button" class="btn btn-outline-secondary" data-filter="pending">در انتظار داوری</button>
+            <button type="button" class="btn btn-outline-secondary" data-filter="completed">داوری‌شده</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table q-table align-middle">
+            <thead>
+              <tr>
+                <th>شناسه مقاله</th>
+                <th>عنوان مقاله</th>
+                <th>دسته‌بندی</th>
+                <th>تاریخ تخصیص</th>
+                <th>وضعیت داوری من</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="reviewer-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Submit / View Review Modal -->
+  <div class="modal fade" id="reviewFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: var(--q-chrome-navy); color: #fff;">
+          <h5 class="modal-title fw-bold" id="review-modal-title">فرم داوری تخصصی مقاله</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Article Info (Author identity intentionally omitted) -->
+          <div class="p-3 rounded mb-4" style="background-color: var(--q-cream); border: 1px solid var(--q-border);" id="review-article-summary"></div>
+
+          <div id="review-form-alert" class="alert d-none"></div>
+
+          <form id="review-form" novalidate>
+            <input type="hidden" id="rev-assignment-id">
+            <div class="row g-3 mb-3">
+              <div class="col-md-5">
+                <label for="rev-score" class="form-label">امتیاز عددی (۱ تا ۱۰) <span class="text-danger">*</span></label>
+                <input type="number" id="rev-score" class="form-control" min="1" max="10" step="1" placeholder="مثلاً ۸" required>
+              </div>
+              <div class="col-md-7">
+                <label for="rev-recommendation" class="form-label">پیشنهاد نهایی داور <span class="text-danger">*</span></label>
+                <select id="rev-recommendation" class="form-select" required>
+                  <option value="">انتخاب پیشنهاد...</option>
+                  <option value="ACCEPT">پذیرش مقاله (ACCEPT)</option>
+                  <option value="REVISION_REQUIRED">نیازمند اصلاح (REVISION_REQUIRED)</option>
+                  <option value="REJECT">رد مقاله (REJECT)</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="rev-strengths" class="form-label">نقاط قوت مقاله <span class="text-danger">*</span></label>
+              <textarea id="rev-strengths" class="form-control" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="rev-weaknesses" class="form-label">نقاط ضعف و ایرادات <span class="text-danger">*</span></label>
+              <textarea id="rev-weaknesses" class="form-control" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="rev-comments" class="form-label">توضیحات و نظر برای نویسنده <span class="text-danger">*</span></label>
+              <textarea id="rev-comments" class="form-control" rows="3" required></textarea>
+            </div>
+          </form>
+
+          <!-- Read-only view when already submitted -->
+          <div id="review-readonly-box" class="d-none"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
+          <button type="button" class="btn btn-q-teal" id="btn-submit-review">ثبت نهایی داوری (غیرقابل ویرایش)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q-footer"></div>
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/reviewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Qalamdan (قلمدان) - Responsive Rules (Desktop / Tablet / Mobile)
+   ========================================================================== */
+
+/* Tablet (<= 991.98px) */
+@media (max-width: 991.98px) {
+  .q-hero {
+    padding: 3rem 0 2.75rem;
+  }
+
+  .q-hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .q-hero-card {
+    margin-top: 1.75rem;
+  }
+
+  .q-navbar .navbar-collapse {
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    margin-top: 0.75rem;
+  }
+
+  .q-navbar .nav-link {
+    padding: 0.55rem 0.75rem !important;
+    margin: 0.15rem 0;
+  }
+
+  .q-user-chip {
+    margin-top: 0.5rem;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Mobile (<= 767.98px) */
+@media (max-width: 767.98px) {
+  body {
+    font-size: 0.94rem;
+  }
+
+  .q-hero {
+    padding: 2.4rem 0 2.2rem;
+    text-align: center;
+  }
+
+  .q-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .q-hero-slogan {
+    font-size: 1.05rem;
+  }
+
+  .q-hero-desc {
+    margin-right: auto;
+    margin-left: auto;
+    font-size: 0.93rem;
+  }
+
+  .q-hero-actions {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .q-hero-actions .btn {
+    width: 100%;
+  }
+
+  .q-page-header {
+    padding: 1.4rem 0;
+    margin-bottom: 1.25rem;
+  }
+
+  .q-page-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .q-section {
+    padding: 2.25rem 0;
+  }
+
+  .q-section-heading {
+    font-size: 1.32rem;
+  }
+
+  .q-kpi-card {
+    padding: 0.95rem 1rem;
+  }
+
+  .q-kpi-value {
+    font-size: 1.35rem;
+  }
+
+  .q-table thead th,
+  .q-table tbody td {
+    padding: 0.65rem 0.6rem;
+    font-size: 0.84rem;
+  }
+
+  .q-toast-container {
+    right: 0.75rem;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    max-width: none;
+  }
+
+  .q-action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+}
+
+/* V5: Responsive Right-Side Header Collapse (< 992px) */
+@media (max-width: 991.98px) {
+  body.q-has-sidebar main,
+  body.q-has-sidebar #q-footer {
+    margin-right: 0;
+  }
+
+  .q-mobile-topbar {
+    display: flex;
+  }
+
+  .q-sidebar {
+    transform: translateX(100%);
+    width: 272px;
+    max-width: 85vw;
+  }
+
+  .q-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .q-sidebar-close-btn {
+    display: inline-flex;
+  }
+}

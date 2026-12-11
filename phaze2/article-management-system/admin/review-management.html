@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت تخصیص و تصمیم نهایی | قلمدان</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-reviews" data-root="../">
+  <header id="q-header"></header>
+
+  <main>
+    <section class="q-page-header">
+      <div class="container">
+        <h1>مدیریت تخصیص داوران و تصمیم نهایی</h1>
+        <p>مطالعه مقالات ارسالی، تخصیص و جایگزینی داوران (پس از ۱۵ روز) و ثبت رأی نهایی مدیر</p>
+      </div>
+    </section>
+
+    <div class="container pb-5">
+      <!-- KPI Row -->
+      <div class="row g-3 mb-4" id="admin-review-kpis"></div>
+
+      <!-- Articles Table -->
+      <div class="q-card p-3 p-md-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+          <h2 class="h5 fw-bold mb-0" style="color: var(--q-navy);">مقالات سامانه در چرخه داوری</h2>
+          <div class="d-flex flex-wrap gap-2">
+            <select id="admin-review-status-filter" class="form-select form-select-sm" style="min-width: 210px;">
+              <option value="">همه مقالات ارسال‌شده</option>
+              <option value="PENDING_ASSIGNMENT">در انتظار تخصیص داور</option>
+              <option value="UNDER_REVIEW">در حال داوری</option>
+              <option value="REVISION_REQUIRED">نیازمند اصلاح</option>
+              <option value="ACCEPTED">پذیرفته‌شده</option>
+              <option value="REJECTED">ردشده</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table q-table align-middle">
+            <thead>
+              <tr>
+                <th>شناسه</th>
+                <th>عنوان مقاله و نویسنده</th>
+                <th>دسته‌بندی</th>
+                <th>وضعیت</th>
+                <th>داوران / داوری تکمیل‌شده</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="admin-reviews-tbody"></tbody>
+          </table>
+        </div>
+        <div class="mt-3" id="admin-reviews-pagination"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin Read Full Article Modal -->
+  <div class="modal fade" id="adminReadArticleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: var(--q-chrome-navy); color: #fff;">
+          <h5 class="modal-title fw-bold">مطالعه متن و مشخصات کامل مقاله</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body" id="admin-read-article-body"></div>
+        <div class="modal-footer justify-content-between">
+          <div id="admin-read-article-actions"></div>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assign Reviewers Modal -->
+  <div class="modal fade" id="assignModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: var(--q-chrome-navy); color: #fff;">
+          <h5 class="modal-title fw-bold">تخصیص داوران به مقاله</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body">
+          <div id="assign-article-info" class="p-3 rounded mb-3" style="background-color: var(--q-cream); border: 1px solid var(--q-border);"></div>
+          <div id="assign-alert" class="alert d-none"></div>
+          <p class="small text-muted mb-2">
+            حداقل <strong>۲ داور فعال</strong> غیر از نویسنده مقاله انتخاب کنید:
+          </p>
+          <input type="hidden" id="assign-article-id">
+          <div id="assign-reviewers-list" class="d-flex flex-column gap-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+          <button type="button" class="btn btn-q-teal" id="btn-confirm-assign">ثبت تخصیص داوران</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Replace Reviewer Modal (15-Day Rule) -->
+  <div class="modal fade" id="replaceReviewerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: var(--q-chrome-navy); color: #fff;">
+          <h5 class="modal-title fw-bold">تغییر و جایگزینی داوران مقاله</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body">
+          <div id="replace-article-header" class="p-3 rounded mb-3" style="background-color: var(--q-cream); border: 1px solid var(--q-border);"></div>
+          <div class="alert alert-light border small mb-3">
+            <strong>شرایط جایگزینی داور:</strong> تغییر داور تنها پس از گذشت حداقل <strong>۱۵ روز</strong> از زمان ارجاع مقاله برای داورانی مجاز است که هنوز رأی خود را ثبت نکرده‌اند. رأی داورانی که پیش‌تر داوری خود را ثبت کرده‌اند محفوظ است و تغییر نمی‌کند.
+          </div>
+          <div id="replace-alert" class="alert d-none"></div>
+          <div id="replace-assignments-list" class="d-flex flex-column gap-3"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews & Final Decision Modal -->
+  <div class="modal fade" id="decisionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: var(--q-chrome-navy); color: #fff;">
+          <h5 class="modal-title fw-bold">نتایج داوری و ثبت تصمیم نهایی</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body">
+          <div id="decision-article-header" class="mb-3"></div>
+          <h6 class="fw-bold mb-2" style="color: var(--q-navy);">وضعیت و نتایج داوران</h6>
+          <div id="decision-reviews-list" class="mb-4"></div>
+
+          <hr>
+          <h6 class="fw-bold mb-2" style="color: var(--q-navy);">ثبت تصمیم نهایی مدیر</h6>
+          <div id="decision-alert" class="alert d-none"></div>
+          <div id="decision-form-wrapper">
+            <input type="hidden" id="decision-article-id">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="final-decision-select" class="form-label">رأی نهایی <span class="text-danger">*</span></label>
+                <select id="final-decision-select" class="form-select">
+                  <option value="">انتخاب تصمیم نهایی...</option>
+                  <option value="ACCEPTED">پذیرفته‌شده (ACCEPTED)</option>
+                  <option value="REVISION_REQUIRED">نیازمند اصلاح (REVISION_REQUIRED)</option>
+                  <option value="REJECTED">ردشده (REJECTED)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="final-decision-note" class="form-label">توضیح کوتاه مدیر (اختیاری)</label>
+                <input type="text" id="final-decision-note" class="form-control" placeholder="مثال: مورد تأیید هر دو داور">
+              </div>
+            </div>
+            <button type="button" class="btn btn-q-primary" id="btn-confirm-decision">ثبت تصمیم نهایی</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q-footer"></div>
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "email": "admin@qalamdan.ir",
+    "password": "Admin@1234",
+    "full_name": "دکتر مریم رضایی",
+    "role": "ADMIN",
+    "expertise": "مدیریت سیستم‌های اطلاعاتی و علم‌سنجی",
+    "affiliation": "دانشگاه صنعتی شریف",
+    "is_active": true,
+    "created_at": "2026-01-10T08:30:00Z"
+  },
+  {
+    "id": 2,
+    "email": "author@qalamdan.ir",
+    "password": "Author@1234",
+    "full_name": "دکتر علی محمدی",
+    "role": "AUTHOR",
+    "expertise": "هوش مصنوعی و یادگیری ماشین",
+    "affiliation": "دانشگاه تهران",
+    "is_active": true,
+    "created_at": "2026-01-15T10:00:00Z"
+  },
+  {
+    "id": 3,
+    "email": "reviewer1@qalamdan.ir",
+    "password": "Review@1234",
+    "full_name": "دکتر سارا کریمی",
+    "role": "REVIEWER",
+    "expertise": "امنیت شبکه و رمزنگاری",
+    "affiliation": "دانشگاه صنعتی امیرکبیر",
+    "is_active": true,
+    "created_at": "2026-01-18T11:20:00Z"
+  },
+  {
+    "id": 4,
+    "email": "reviewer2@qalamdan.ir",
+    "password": "Review@1234",
+    "full_name": "دکتر حسین تقوی",
+    "role": "REVIEWER",
+    "expertise": "مهندسی نرم‌افزار و معماری وب",
+    "affiliation": "دانشگاه علم و صنعت ایران",
+    "is_active": true,
+    "created_at": "2026-01-20T09:45:00Z"
+  },
+  {
+    "id": 5,
+    "email": "reviewer3@qalamdan.ir",
+    "password": "Review@1234",
+    "full_name": "دکتر نرگس احمدی",
+    "role": "REVIEWER",
+    "expertise": "پردازش زبان طبیعی و داده‌کاوی",
+    "affiliation": "دانشگاه شهید بهشتی",
+    "is_active": true,
+    "created_at": "2026-02-01T14:15:00Z"
+  },
+  {
+    "id": 6,
+    "email": "author2@qalamdan.ir",
+    "password": "Author@1234",
+    "full_name": "مهندس رضا جلالی",
+    "role": "AUTHOR",
+    "expertise": "اینترنت اشیا و سامانه‌های نهفته",
+    "affiliation": "دانشگاه صنعتی اصفهان",
+    "is_active": true,
+    "created_at": "2026-02-08T16:00:00Z"
+  },
+  {
+    "id": 7,
+    "email": "inactive@qalamdan.ir",
+    "password": "User@1234",
+    "full_name": "فرهاد ناصری",
+    "role": "AUTHOR",
+    "expertise": "پایگاه داده و سیستم‌های توزیع‌شده",
+    "affiliation": "دانشگاه فردوسی مشهد",
+    "is_active": false,
+    "created_at": "2026-02-12T12:00:00Z"
+  }
+]

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آرشیو عمومی مقالات | قلمدان</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="articles" data-root="">
+  <header id="q-header"></header>
+
+  <main>
+    <section class="q-page-header">
+      <div class="container">
+        <h1>آرشیو عمومی مقالات علمی</h1>
+        <p>فهرست مقالات پذیرفته‌شده و منتشرشده در سامانه قلمدان — برای مطالعه چکیده و جزئیات، روی «مشاهده جزئیات» کلیک کنید</p>
+      </div>
+    </section>
+
+    <div class="container pb-4">
+      <!-- Search & Filter Bar -->
+      <div class="q-card p-3 p-md-4 mb-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-6">
+            <label for="archive-search" class="form-label">جست‌وجو بر اساس عنوان یا کلیدواژه</label>
+            <input type="text" id="archive-search" class="form-control" placeholder="مثال: ترنسفورمر، امنیت، معماری...">
+          </div>
+          <div class="col-md-4">
+            <label for="archive-category" class="form-label">فیلتر دسته‌بندی موضوعی</label>
+            <select id="archive-category" class="form-select">
+              <option value="">همه دسته‌بندی‌ها</option>
+            </select>
+          </div>
+          <div class="col-md-2 d-grid">
+            <button type="button" id="archive-clear-btn" class="btn btn-q-outline">پاک‌سازی فیلتر</button>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top small text-muted">
+          <span id="archive-count-label">در حال بارگذاری...</span>
+          <span>نمایش صرفاً مقالات دارای وضعیت «پذیرفته‌شده»</span>
+        </div>
+      </div>
+
+      <!-- Articles Grid (Clean cards without abstract clutter; abstract shown in details modal) -->
+      <div class="row g-3" id="archive-list"></div>
+
+      <!-- Pagination -->
+      <div class="mt-4" id="archive-pagination"></div>
+    </div>
+  </main>
+
+  <!-- Article Details Modal -->
+  <div class="modal fade" id="articleDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: var(--q-chrome-navy); color: #fff;">
+          <h5 class="modal-title fw-bold" id="modal-article-title">جزئیات مقاله</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body" id="modal-article-body"></div>
+        <div class="modal-footer">
+          <a href="#" target="_blank" rel="noopener noreferrer" id="modal-article-link" class="btn btn-q-teal">مشاهده منبع / DOI مقاله</a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q-footer"></div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    QalamdanApp.bootPage(function () {
+      const PAGE_SIZE = 10;
+      let currentPage = 1;
+      const searchInput = document.getElementById("archive-search");
+      const categorySelect = document.getElementById("archive-category");
+      const clearBtn = document.getElementById("archive-clear-btn");
+      const listEl = document.getElementById("archive-list");
+      const countLabel = document.getElementById("archive-count-label");
+      const paginationEl = document.getElementById("archive-pagination");
+      const detailModal = new bootstrap.Modal(document.getElementById("articleDetailModal"));
+
+      const categories = QalamdanData.getCategories(false);
+      categories.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat.id;
+        opt.textContent = cat.title;
+        categorySelect.appendChild(opt);
+      });
+
+      function openArticleModal(articleId) {
+        const art = QalamdanData.getPublicArticles().find((a) => Number(a.id) === Number(articleId));
+        if (!art) return;
+        const cat = QalamdanData.getCategoryById(art.category_id);
+        const author = QalamdanData.getUserById(art.author_id);
+
+        document.getElementById("modal-article-title").textContent = art.title;
+        document.getElementById("modal-article-link").href = art.external_link || "#";
+
+        const keywords = (art.keywords || "")
+          .split(/[،,]/)
+          .map((k) => k.trim())
+          .filter(Boolean)
+          .map((k) => `<span class="badge bg-light text-dark border me-1 mb-1">${QalamdanApp.escapeHtml(k)}</span>`)
+          .join("");
+
+        document.getElementById("modal-article-body").innerHTML = `
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            ${QalamdanApp.renderStatusBadge(art.status)}
+            <span class="badge" style="background-color: var(--q-teal-soft); color: var(--q-teal-dark);">
+              ${QalamdanApp.escapeHtml(cat ? cat.title : "—")}
+            </span>
+          </div>
+          <div class="row g-3 mb-3 p-3 rounded" style="background-color: var(--q-cream);">
+            <div class="col-sm-6">
+              <div class="small text-muted">نویسنده</div>
+              <div class="fw-bold">${QalamdanApp.escapeHtml(author ? author.full_name : (art.author_name_snapshot || "پژوهشگر"))}</div>
+              <div class="small text-secondary">${QalamdanApp.escapeHtml(author ? author.affiliation : "")}</div>
+            </div>
+            <div class="col-sm-6">
+              <div class="small text-muted">تاریخ انتشار</div>
+              <div class="fw-bold">${QalamdanApp.formatDate(art.final_decision_at || art.submitted_at)}</div>
+              <div class="small text-secondary">شناسه مقاله: #${QalamdanApp.toPersianDigits(art.id)}</div>
+            </div>
+          </div>
+          <h6 class="fw-bold" style="color: var(--q-navy);">چکیده مقاله</h6>
+          <p class="text-secondary" style="text-align: justify;">${QalamdanApp.escapeHtml(art.abstract)}</p>
+          <h6 class="fw-bold mt-3" style="color: var(--q-navy);">کلیدواژه‌ها</h6>
+          <div>${keywords || "—"}</div>
+          <div class="mt-3 pt-3 border-top small">
+            <span class="text-muted">لینک / شناسه منبع: </span>
+            <span class="ltr-text text-primary">${QalamdanApp.escapeHtml(art.external_link)}</span>
+          </div>
+        `;
+        detailModal.show();
+      }
+
+      function renderArchive() {
+        const query = searchInput.value.trim().toLowerCase();
+        const catId = categorySelect.value;
+
+        let articles = QalamdanData.getPublicArticles();
+
+        if (query) {
+          articles = articles.filter(
+            (a) =>
+              a.title.toLowerCase().includes(query) ||
+              (a.keywords || "").toLowerCase().includes(query)
+          );
+        }
+        if (catId) {
+          articles = articles.filter((a) => Number(a.category_id) === Number(catId));
+        }
+
+        articles.sort((a, b) => new Date(b.final_decision_at || b.submitted_at) - new Date(a.final_decision_at || a.submitted_at));
+
+        countLabel.textContent = `تعداد مقالات یافت‌شده: ${QalamdanApp.toPersianDigits(articles.length)} مقاله`;
+
+        const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = 1;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = articles.slice(start, start + PAGE_SIZE);
+
+        if (pageItems.length === 0) {
+          listEl.innerHTML = `
+            <div class="col-12">
+              <div class="q-card p-5 text-center">
+                <h5 class="fw-bold text-secondary mb-2">مقاله‌ای با این مشخصات یافت نشد</h5>
+                <p class="text-muted small mb-0">عبارت جست‌وجو یا فیلتر دسته‌بندی را تغییر دهید.</p>
+              </div>
+            </div>
+          `;
+          paginationEl.innerHTML = "";
+          return;
+        }
+
+        listEl.innerHTML = pageItems
+          .map((art) => {
+            const cat = QalamdanData.getCategoryById(art.category_id);
+            const author = QalamdanData.getUserById(art.author_id);
+            const kwTags = (art.keywords || "")
+              .split(/[،,]/)
+              .map((k) => k.trim())
+              .filter(Boolean)
+              .slice(0, 3)
+              .map((k) => `<span class="badge bg-light text-secondary border fw-normal">${QalamdanApp.escapeHtml(k)}</span>`)
+              .join(" ");
+
+            return `
+              <div class="col-md-6">
+                <article class="q-card q-card-hover p-4 h-100 d-flex flex-column">
+                  <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                    <span class="badge rounded-pill" style="background-color: var(--q-teal-soft); color: var(--q-teal-dark);">
+                      ${QalamdanApp.escapeHtml(cat ? cat.title : "—")}
+                    </span>
+                    <small class="text-muted">انتشار: ${QalamdanApp.formatDate(art.final_decision_at || art.submitted_at)}</small>
+                  </div>
+                  <h2 class="h6 fw-bold mb-2 flex-grow-1" style="color: var(--q-navy); line-height: 1.65;">
+                    ${QalamdanApp.escapeHtml(art.title)}
+                  </h2>
+                  <p class="small text-secondary mb-3">
+                    <strong>نویسنده:</strong> ${QalamdanApp.escapeHtml(author ? author.full_name : (art.author_name_snapshot || "پژوهشگر"))}
+                    ${author && author.affiliation ? ` <span class="text-muted">(${QalamdanApp.escapeHtml(author.affiliation)})</span>` : ""}
+                  </p>
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top">
+                    <div class="d-flex flex-wrap gap-1">${kwTags}</div>
+                    <button type="button" class="btn btn-sm btn-q-primary flex-shrink-0" data-view-id="${art.id}">
+                      مشاهده جزئیات و چکیده
+                    </button>
+                  </div>
+                </article>
+              </div>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll("button[data-view-id]").forEach((btn) => {
+          btn.addEventListener("click", () => openArticleModal(btn.dataset.viewId));
+        });
+
+        QalamdanApp.renderPagination(paginationEl, currentPage, totalPages, (nextPage) => {
+          currentPage = nextPage;
+          renderArchive();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      searchInput.addEventListener("input", () => {
+        currentPage = 1;
+        renderArchive();
+      });
+      categorySelect.addEventListener("change", () => {
+        currentPage = 1;
+        renderArchive();
+      });
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        categorySelect.value = "";
+        currentPage = 1;
+        renderArchive();
+      });
+
+      renderArchive();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("id")) {
+        openArticleModal(params.get("id"));
+      }
+    });
+  </script>
+</body>
+</html>

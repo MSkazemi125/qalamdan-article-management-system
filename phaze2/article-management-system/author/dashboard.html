@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد نویسنده | قلمدان</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="author-dashboard" data-root="../">
+  <header id="q-header"></header>
+
+  <main>
+    <section class="q-page-header">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <h1>داشبورد نویسنده</h1>
+          <p>ثبت مقاله جدید، مدیریت پیش‌نویس‌ها، پیگیری وضعیت بررسی، مشاهده بازخورد ناشناس داوران و ارسال اصلاحیه</p>
+        </div>
+        <button type="button" class="btn btn-q-gold" id="btn-open-new-article">+ ثبت مقاله جدید</button>
+      </div>
+    </section>
+
+    <div class="container pb-5">
+      <!-- KPI Row -->
+      <div class="row g-3 mb-4" id="author-kpi-row"></div>
+
+      <!-- Filter & Table Card -->
+      <div class="q-card p-3 p-md-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+          <h2 class="h5 fw-bold mb-0" style="color: var(--q-navy);">فهرست مقالات من</h2>
+          <div class="d-flex flex-wrap gap-2">
+            <select id="author-status-filter" class="form-select form-select-sm" style="min-width: 190px;">
+              <option value="">همه وضعیت‌ها</option>
+              <option value="DRAFT">پیش‌نویس</option>
+              <option value="PENDING_ASSIGNMENT">در انتظار تخصیص داور</option>
+              <option value="UNDER_REVIEW">در حال داوری</option>
+              <option value="REVISION_REQUIRED">نیازمند اصلاح</option>
+              <option value="ACCEPTED">پذیرفته‌شده</option>
+              <option value="REJECTED">ردشده</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table q-table align-middle">
+            <thead>
+              <tr>
+                <th>شناسه</th>
+                <th>عنوان مقاله</th>
+                <th>دسته‌بندی</th>
+                <th>وضعیت</th>
+                <th>تاریخ ثبت / ارسال</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="author-articles-tbody"></tbody>
+          </table>
+        </div>
+        <div class="mt-3" id="author-pagination"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create / Edit Article Modal -->
+  <div class="modal fade" id="articleFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: var(--q-chrome-navy); color: #fff;">
+          <h5 class="modal-title fw-bold" id="article-modal-title">ثبت مقاله جدید</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body">
+          <div id="article-form-alert" class="alert d-none"></div>
+          <form id="article-form" novalidate>
+            <input type="hidden" id="art-id">
+            <div class="mb-3">
+              <label for="art-title" class="form-label">عنوان مقاله <span class="text-danger">*</span></label>
+              <input type="text" id="art-title" class="form-control" maxlength="300" required>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="art-category" class="form-label">دسته‌بندی موضوعی <span class="text-danger">*</span></label>
+                <select id="art-category" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="art-keywords" class="form-label">کلیدواژه‌ها (با ویرگول جدا کنید) <span class="text-danger">*</span></label>
+                <input type="text" id="art-keywords" class="form-control" placeholder="مثال: هوش مصنوعی، وب، امنیت" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="art-link" class="form-label">لینک متن مقاله یا شناسه منبع (DOI / URL) <span class="text-danger">*</span></label>
+              <input type="url" id="art-link" class="form-control ltr-text text-start" placeholder="https://doi.org/10.xxxx/..." required>
+            </div>
+            <div class="mb-3">
+              <label for="art-abstract" class="form-label">چکیده کامل مقاله <span class="text-danger">*</span></label>
+              <textarea id="art-abstract" class="form-control" rows="5" required></textarea>
+            </div>
+            <div class="alert alert-light border small mb-0">
+              توجه: پس از <strong>ارسال نهایی</strong>، امکان ویرایش مقاله قفل می‌شود. تا پیش از آن می‌توانید مقاله را در حالت پیش‌نویس ذخیره و ویرایش کنید.
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer flex-wrap gap-2">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+          <button type="button" class="btn btn-q-outline" id="btn-save-draft">ذخیره به‌عنوان پیش‌نویس</button>
+          <button type="button" class="btn btn-q-teal" id="btn-submit-final">ارسال نهایی مقاله</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details, Status History & Anonymous Feedback Modal -->
+  <div class="modal fade" id="authorDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: var(--q-chrome-navy); color: #fff;">
+          <h5 class="modal-title fw-bold">جزئیات، تاریخچه وضعیت و بازخورد داوران</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body" id="author-detail-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revision Submission Modal -->
+  <div class="modal fade" id="revisionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: var(--q-teal); color: #fff;">
+          <h5 class="modal-title fw-bold">ارسال نسخه اصلاح‌شده و نامه پاسخ به داوران</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="بستن"></button>
+        </div>
+        <div class="modal-body">
+          <div id="revision-alert" class="alert d-none"></div>
+          <p class="small text-muted mb-3">
+            با ثبت اصلاحیه، وضعیت مقاله مجدداً به <strong>«در حال داوری»</strong> بازمی‌گردد تا مدیر و داوران اصلاحات را بررسی کنند.
+          </p>
+          <form id="revision-form" novalidate>
+            <input type="hidden" id="rev-article-id">
+            <div class="mb-3">
+              <label class="form-label">عنوان مقاله</label>
+              <input type="text" id="rev-title-readonly" class="form-control" disabled>
+            </div>
+            <div class="mb-3">
+              <label for="rev-link" class="form-label">لینک نسخه اصلاح‌شده مقاله <span class="text-danger">*</span></label>
+              <input type="url" id="rev-link" class="form-control ltr-text text-start" required>
+            </div>
+            <div class="mb-3">
+              <label for="rev-abstract" class="form-label">چکیده اصلاح‌شده <span class="text-danger">*</span></label>
+              <textarea id="rev-abstract" class="form-control" rows="4" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="rev-response" class="form-label">نامه پاسخ به داوران (شرح اصلاحات انجام‌شده) <span class="text-danger">*</span></label>
+              <textarea id="rev-response" class="form-control" rows="4" placeholder="بندبه‌بند توضیح دهید کدام نکات داور ۱ و داور ۲ اصلاح شده است..." required></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+          <button type="button" class="btn btn-q-teal" id="btn-confirm-revision">ثبت و ارسال نسخه اصلاح‌شده</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q-footer"></div>
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/author.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پروفایل کاربری | قلمدان</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="profile" data-root="">
+  <header id="q-header"></header>
+
+  <main>
+    <section class="q-page-header">
+      <div class="container">
+        <h1>پروفایل کاربری</h1>
+        <p>مشاهده و ویرایش مشخصات فردی، وابستگی سازمانی و حوزه تخصصی</p>
+      </div>
+    </section>
+
+    <div class="container pb-5">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="q-card p-4 text-center">
+            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle text-white fw-bold fs-2"
+                 style="width: 78px; height: 78px; background: linear-gradient(135deg, var(--q-navy), var(--q-teal));"
+                 id="profile-avatar">
+              ق
+            </div>
+            <h2 class="h5 fw-bold mb-1" id="profile-display-name">—</h2>
+            <div class="mb-3" id="profile-role-badge"></div>
+            <div class="text-end border-top pt-3 small d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">ایمیل:</span>
+                <span class="ltr-text fw-medium" id="profile-email-text">—</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">وضعیت حساب:</span>
+                <span class="badge text-bg-success" id="profile-status-text">فعال</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">تاریخ عضویت:</span>
+                <span id="profile-created-text">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="q-card p-4">
+            <h3 class="h5 fw-bold mb-3" style="color: var(--q-navy);">ویرایش اطلاعات پروفایل</h3>
+            <div id="profile-alert" class="alert d-none" role="alert"></div>
+            <form id="profile-form" novalidate>
+              <div class="mb-3">
+                <label for="prof-name" class="form-label">نام و نام خانوادگی <span class="text-danger">*</span></label>
+                <input type="text" id="prof-name" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label for="prof-email" class="form-label">ایمیل کاربری (غیرقابل تغییر)</label>
+                <input type="email" id="prof-email" class="form-control ltr-text text-start" disabled>
+              </div>
+              <div class="mb-3">
+                <label for="prof-affiliation" class="form-label">وابستگی سازمانی / دانشگاه</label>
+                <input type="text" id="prof-affiliation" class="form-control" placeholder="مثال: دانشگاه تهران">
+              </div>
+              <div class="mb-4">
+                <label for="prof-expertise" class="form-label">حوزه تخصصی</label>
+                <input type="text" id="prof-expertise" class="form-control" placeholder="مثال: مهندسی نرم‌افزار، هوش مصنوعی">
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-q-primary px-4">ذخیره تغییرات</button>
+                <a href="#" id="profile-back-dashboard" class="btn btn-q-outline">بازگشت به پنل من</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="q-footer"></div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    QalamdanApp.bootPage(function () {
+      const user = QalamdanAuth.requireRole(["AUTHOR", "REVIEWER", "ADMIN"], "");
+      if (!user) return;
+
+      const alertBox = document.getElementById("profile-alert");
+
+      function populateProfile(u) {
+        document.getElementById("profile-avatar").textContent = (u.full_name || "ق").trim().charAt(0);
+        document.getElementById("profile-display-name").textContent = u.full_name;
+        document.getElementById("profile-role-badge").innerHTML =
+          `<span class="q-badge badge-role-${u.role}">${QalamdanApp.escapeHtml(QalamdanAuth.getRoleLabel(u.role))}</span>`;
+        document.getElementById("profile-email-text").textContent = u.email;
+        document.getElementById("profile-created-text").textContent = QalamdanApp.formatDate(u.created_at);
+        document.getElementById("prof-name").value = u.full_name || "";
+        document.getElementById("prof-email").value = u.email || "";
+        document.getElementById("prof-affiliation").value = u.affiliation || "";
+        document.getElementById("prof-expertise").value = u.expertise || "";
+        document.getElementById("profile-back-dashboard").href = QalamdanAuth.getHomeRouteForRole(u.role, "");
+      }
+
+      populateProfile(user);
+
+      document.getElementById("profile-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const newName = document.getElementById("prof-name").value.trim();
+        const newAff = document.getElementById("prof-affiliation").value.trim();
+        const newExp = document.getElementById("prof-expertise").value.trim();
+
+        if (!newName) {
+          alertBox.className = "alert alert-danger";
+          alertBox.textContent = "نام و نام خانوادگی نمی‌تواند خالی باشد.";
+          return;
+        }
+
+        QalamdanApp.confirmAction({
+          title: "تأیید ویرایش اطلاعات پروفایل",
+          message: `آیا از ذخیره تغییرات پروفایل (نام: «${newName}»، وابستگی: «${newAff || "—"}»، تخصص: «${newExp || "—"}») اطمینان دارید؟`,
+          confirmText: "بله، تغییرات ذخیره شود",
+          confirmClass: "btn-q-primary",
+          onConfirm: () => {
+            const res = QalamdanData.updateUserProfile(user.id, {
+              full_name: newName,
+              affiliation: newAff,
+              expertise: newExp
+            });
+            if (!res.ok) {
+              alertBox.className = "alert alert-danger";
+              alertBox.textContent = res.message;
+              return;
+            }
+            alertBox.className = "alert alert-success";
+            alertBox.textContent = "تغییرات پروفایل با موفقیت در حافظه سامانه ذخیره شد.";
+            populateProfile(res.user);
+            QalamdanApp.renderNavbar();
+            QalamdanApp.showToast("اطلاعات پروفایل به‌روزرسانی شد.", "success");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

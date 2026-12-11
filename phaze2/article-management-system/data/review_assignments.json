@@ -1,0 +1,20 @@
+[
+  { "id": 1, "article_id": 1, "reviewer_id": 3, "is_completed": true, "assigned_at": "2026-09-05T10:00:00Z" },
+  { "id": 2, "article_id": 1, "reviewer_id": 5, "is_completed": true, "assigned_at": "2026-09-05T10:00:00Z" },
+  { "id": 3, "article_id": 2, "reviewer_id": 3, "is_completed": true, "assigned_at": "2026-09-14T09:30:00Z" },
+  { "id": 4, "article_id": 2, "reviewer_id": 4, "is_completed": true, "assigned_at": "2026-09-14T09:30:00Z" },
+  { "id": 5, "article_id": 3, "reviewer_id": 4, "is_completed": true, "assigned_at": "2026-10-04T08:00:00Z" },
+  { "id": 6, "article_id": 3, "reviewer_id": 5, "is_completed": true, "assigned_at": "2026-10-04T08:00:00Z" },
+  { "id": 7, "article_id": 4, "reviewer_id": 4, "is_completed": true, "assigned_at": "2026-10-13T10:15:00Z" },
+  { "id": 8, "article_id": 4, "reviewer_id": 5, "is_completed": true, "assigned_at": "2026-10-13T10:15:00Z" },
+  { "id": 9, "article_id": 5, "reviewer_id": 3, "is_completed": true, "assigned_at": "2026-10-29T09:00:00Z" },
+  { "id": 10, "article_id": 5, "reviewer_id": 4, "is_completed": true, "assigned_at": "2026-10-29T09:00:00Z" },
+  { "id": 11, "article_id": 6, "reviewer_id": 3, "is_completed": true, "assigned_at": "2026-11-08T10:00:00Z" },
+  { "id": 12, "article_id": 6, "reviewer_id": 4, "is_completed": false, "assigned_at": "2026-11-08T10:00:00Z" },
+  { "id": 13, "article_id": 7, "reviewer_id": 3, "is_completed": true, "assigned_at": "2026-11-12T14:00:00Z" },
+  { "id": 14, "article_id": 7, "reviewer_id": 5, "is_completed": true, "assigned_at": "2026-11-12T14:00:00Z" },
+  { "id": 15, "article_id": 11, "reviewer_id": 4, "is_completed": true, "assigned_at": "2026-10-08T11:00:00Z" },
+  { "id": 16, "article_id": 11, "reviewer_id": 5, "is_completed": true, "assigned_at": "2026-10-08T11:00:00Z" },
+  { "id": 17, "article_id": 12, "reviewer_id": 3, "is_completed": false, "assigned_at": "2026-12-01T10:00:00Z" },
+  { "id": 18, "article_id": 12, "reviewer_id": 5, "is_completed": false, "assigned_at": "2026-12-01T10:00:00Z" }
+]
